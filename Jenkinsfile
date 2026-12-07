@@ -1,11 +1,13 @@
-pipeline {
+ pipeline {
     agent any
     stages {
         stage('Build') {
-            steps { echo 'Building from Jenkinsfile...' }
+            steps { echo 'Building...' }
         }
-        stage('Test') {
-            steps { echo 'Testing from Jenkinsfile...' }
+        stage('Deploy') {
+            steps { 
+                echo "Deploying to ${params.TARGET_ENV}..."
+            }
         }
     }
 }
