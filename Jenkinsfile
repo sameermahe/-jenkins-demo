@@ -1,12 +1,14 @@
  pipeline {
     agent any
     stages {
-        stage('Build') {
-            steps { echo 'Building...' }
+        stage('Build Image') {
+            steps {
+                sh 'docker build -t my-demo-image:${BUILD_NUMBER} .'
+            }
         }
-        stage('Deploy') {
-            steps { 
-                echo "Deploying to ${params.TARGET_ENV}..."
+        stage('Run Image') {
+            steps {
+                sh 'docker run --rm my-demo-image:${BUILD_NUMBER}'
             }
         }
     }
